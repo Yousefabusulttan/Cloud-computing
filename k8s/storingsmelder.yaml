@@ -23,11 +23,11 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
-  name: storingsmelder-service
+  name: storingsmelder
 spec:
-  type: ClusterIP
-  selector:
-    app: storingsmelder
-  ports:
-    - port: 80
-      targetPort: 8000
+  containers:
+    - name: storingsmelder
+      image:
+      env:
+        - name: DATABASE_URL
+          value: "postgresql://gebruiker:wachtwoord@db:5432/databasenaam"
